@@ -1,9 +1,9 @@
 // ===== 1. LISTE DES STORIES =====
 // Pour ajouter une story : copie une ligne et modifie emoji + link + label
 const stories = [
-  { emoji: "📊", link: "stories/story1.html", label: "Data gap" },
-  { emoji: "🧬", link: "stories/story2.html", label: "Health research" },
-  { emoji: "🚗", link: "stories/story3.html", label: "Car safety" },
+  { icon: "icons/electrolysis.png", link: "stories/story1.html", label: "Electrolysis" },
+  { icon: "icons/yogurt.png", link: "stories/story2.html", label: "Yogurt" },
+  { icon: "icons/VAT.png", link: "stories/story3.html", label: "VAT" },
   // Ajoute ici de nouvelles lignes ↓
 ];
 
