@@ -4,10 +4,14 @@
   box-sizing: border-box;
 }
 
+
 :root {
-  /* Master controls for your grid and icons */
-  --cell-size: 160px;  /* Dedicated square space for each icon (never changes) */
-  --icon-size: 100px;  /* Fixed square size for every icon (always identical) */
+  /* Master controls */
+  --cell-size: 350px;/* Dedicated square space for each icon (never changes) */
+  --icon-size: 200px;/* Fixed square size for every icon (always identical) */
+
+  /* Automatically calculates how much room each icon has to move inside its cell */
+  --free-space: calc(var(--cell-size) - var(--icon-size));
 }
 
 body {
@@ -53,13 +57,14 @@ body {
 }
 
 /* 1. The Grid Structure (Equal, unchanging cells) */
+
 #grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, var(--cell-size));
   grid-auto-rows: var(--cell-size);
   justify-content: center;
-  gap: 20px;
-  padding: 40px 20px;
+  gap: calc(var(--cell-size) * 0.12); /* Gap scales with cell size */
+  padding: 40px 10px;                /* Smaller side padding helps 350px fit on phones */
 }
 
 #grid.hidden {
@@ -75,30 +80,31 @@ body {
   /* outline: 1px dashed #ccc; */
 }
 
-/* Automatic placement inside each cell (max offset = cell-size - icon-size = 60px) */
-.story-cell:nth-child(5n+1) { --x: 5px;  --y: 10px; }
-.story-cell:nth-child(5n+2) { --x: 50px; --y: 5px;  }
-.story-cell:nth-child(5n+3) { --x: 20px; --y: 55px; }
-.story-cell:nth-child(5n+4) { --x: 55px; --y: 40px; }
-.story-cell:nth-child(5n)   { --x: 10px; --y: 35px; }
+/* Proportional scatter (0.0 = top/left edge, 0.5 = center, 1.0 = bottom/right edge) */
+.story-cell:nth-child(5n+1) { --x: calc(var(--free-space) * 0.08); --y: calc(var(--free-space) * 0.15); }
+.story-cell:nth-child(5n+2) { --x: calc(var(--free-space) * 0.85); --y: calc(var(--free-space) * 0.08); }
+.story-cell:nth-child(5n+3) { --x: calc(var(--free-space) * 0.35); --y: calc(var(--free-space) * 0.90); }
+.story-cell:nth-child(5n+4) { --x: calc(var(--free-space) * 0.90); --y: calc(var(--free-space) * 0.65); }
+.story-cell:nth-child(5n)   { --x: calc(var(--free-space) * 0.15); --y: calc(var(--free-space) * 0.60); }
 
-/* 3. The Icon Frame (Always upright, always square, always equal size) */
 .story-item {
   position: absolute;
-  left: var(--x, 30px);
-  top: var(--y, 30px);
+  /* Defaults to exact center (0.5) if no offset is set */
+  left: var(--x, calc(var(--free-space) * 0.5));
+  top: var(--y, calc(var(--free-space) * 0.5));
   width: var(--icon-size);
   height: var(--icon-size);
   aspect-ratio: 1 / 1;
 
-  /* Customisable styles (defaults used if not set in JS) */
+   /* Customisable styles (defaults used if not set in JS) */
   border: var(--border, none);
-  border-radius: var(--radius, 0px);
+  border-radius: var(--radius, 8px);
   background: var(--bg, transparent);
 
   overflow: hidden;
   display: block;
 }
+
 
 /* 4. The Image (Fills the square frame without ever stretching or squishing) */
 .story-item img {
