@@ -46,33 +46,37 @@ body {
   background: #ddd;
 }
 
-/* Grille façon tumblr */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 20px;
+
+/* Smooth, flexible layout — icons fill their space */
+#grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
   padding: 40px;
+  justify-content: flex-start; /* keeps items left-aligned */
 }
 
 .grid a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1 / 1;          /* case carrée */
+  display: inline-block;
+  width: 120px;
+  height: 120px;
   background: #fff;
-  border: 1px solid #eee;
-  border-radius: 8px;
   overflow: hidden;
+  border-radius: 8px;
+}
+
+.grid a img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform 0.15s;
 }
 
-.grid a:hover {
+.grid a:hover img {
   transform: scale(1.1);
 }
 
-/* Les images emojis maison */
-.grid a img {
-  width: 70%;                   /* laisse un peu de marge dans la case */
-  height: 70%;
-  object-fit: contain;          /* garde les proportions, pas de déformation */
+/* Utility */
+.hidden {
+  display: none;
 }
