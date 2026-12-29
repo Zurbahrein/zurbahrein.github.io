@@ -1,5 +1,5 @@
 const stories = [
-  { icon: "icons/electrolysetiny.png", link: "stories/story1.html", label: "Electrolysis" },
+  { icon: "icons/electrolysetiny.png", link: "stories/story1.html", label: "Electrolysis", style: "width:100px;border:2px solid red;" },
   { icon: "icons/yogurt.png", link: "stories/story2.html", label: "Yogurt" },
   { icon: "icons/VAT.png", link: "stories/story3.html", label: "VAT" },
 ];
