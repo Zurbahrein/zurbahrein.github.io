@@ -58,8 +58,6 @@ body {
 
 .grid a {
   display: inline-block;
-  width: 120px;
-  height: 120px;
   background: #fff;
   overflow: hidden;
   border-radius: 8px; /* keeps corners rounded if you like */
