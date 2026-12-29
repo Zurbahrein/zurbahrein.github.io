@@ -13,9 +13,7 @@ const stories = [
     icon: "icons/yogurt.png",
     link: "stories/story2.html",
     label: "Yogurt",
-    border: "2px solid #222",
-    radius: "50%" // Makes this specific icon circular
-    // No x or y set -> automatically uses the CSS :nth-child position
+
   },
   {
     icon: "icons/vat.png",
