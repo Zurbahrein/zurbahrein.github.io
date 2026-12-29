@@ -3,33 +3,43 @@ const stories = [
     icon: "icons/electrolysetiny.png",
     link: "stories/story1.html",
     label: "Electrolysis",
-    // Customisation (all optional):
-    size: "140px",
+    // Optional personalisation for this specific icon:
     border: "2px solid red",
-    radius: "50%",     // Makes it circular
-    rotate: "-8deg",
-    x: "15px",
-    y: "-10px"
+    radius: "8px",
+    x: "10px", // Horizontal position inside its 160px cell (0px to 60px)
+    y: "45px"  // Vertical position inside its 160px cell (0px to 60px)
   },
   {
     icon: "icons/yogurt.png",
     link: "stories/story2.html",
     label: "Yogurt",
-    size: "110px",
-    border: "3px dashed #333",
-    rotate: "10deg"
+    border: "2px solid #222",
+    radius: "50%" // Makes this specific icon circular
+    // No x or y set -> automatically uses the CSS :nth-child position
   },
   {
     icon: "icons/vat.png",
     link: "stories/story3.html",
     label: "VAT"
-    // No custom properties needed — automatically uses the CSS defaults and nth-child scatter
+    // No custom styles set -> uses all CSS defaults
   }
 ];
 
 const grid = document.getElementById("grid");
 
 stories.forEach(story => {
+  // 1. Create the fixed cell wrapper
+  const cell = document.createElement("div");
+  cell.className = "story-cell";
+
+  // Apply any custom overrides from the story object to this cell
+  if (story.x)      cell.style.setProperty("--x", story.x);
+  if (story.y)      cell.style.setProperty("--y", story.y);
+  if (story.border) cell.style.setProperty("--border", story.border);
+  if (story.radius) cell.style.setProperty("--radius", story.radius);
+  if (story.bg)     cell.style.setProperty("--bg", story.bg);
+
+  // 2. Create the clickable icon frame inside the cell
   const link = document.createElement("a");
   link.href = story.link;
   link.target = "_blank";
@@ -37,22 +47,14 @@ stories.forEach(story => {
   link.title = story.label;
   link.className = "story-item";
 
-  // Pass any custom design rules from the story object into CSS variables
-  if (story.size)   link.style.setProperty("--size", story.size);
-  if (story.height) link.style.setProperty("--height", story.height);
-  if (story.border) link.style.setProperty("--border", story.border);
-  if (story.radius) link.style.setProperty("--radius", story.radius);
-  if (story.bg)     link.style.setProperty("--bg", story.bg);
-  if (story.rotate) link.style.setProperty("--rotate", story.rotate);
-  if (story.x)      link.style.setProperty("--x", story.x);
-  if (story.y)      link.style.setProperty("--y", story.y);
-
+  // 3. Create the image inside the icon frame
   const img = document.createElement("img");
   img.src = story.icon;
   img.alt = story.label;
 
   link.appendChild(img);
-  grid.appendChild(link);
+  cell.appendChild(link);
+  grid.appendChild(cell);
 });
 
 document.getElementById("enter-btn").addEventListener("click", () => {
@@ -60,8 +62,3 @@ document.getElementById("enter-btn").addEventListener("click", () => {
   grid.classList.remove("hidden");
 });
 
-
-document.getElementById("enter-btn").addEventListener("click", () => {
-  document.getElementById("welcome-screen").style.display = "none";
-  grid.classList.remove("hidden");
-});
