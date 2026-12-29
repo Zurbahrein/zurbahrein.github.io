@@ -4,6 +4,12 @@
   box-sizing: border-box;
 }
 
+:root {
+  /* Master controls for your grid and icons */
+  --cell-size: 160px;  /* Dedicated square space for each icon (never changes) */
+  --icon-size: 100px;  /* Fixed square size for every icon (always identical) */
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   background: #fafafa;
@@ -46,56 +52,63 @@ body {
   background: #ddd;
 }
 
-/* Invisible Grid Structure */
+/* 1. The Grid Structure (Equal, unchanging cells) */
 #grid {
   display: grid;
-  /* Automatically fits as many ~180px columns as the screen allows */
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 30px;
-  padding: 60px;
-  place-items: center;
+  grid-template-columns: repeat(auto-fill, var(--cell-size));
+  grid-auto-rows: var(--cell-size);
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px;
 }
 
-/* Ensures #grid stays hidden until Enter is clicked */
 #grid.hidden {
   display: none;
 }
 
-/* Individual Story Container (the <a> tag) */
-.story-item {
+/* 2. The Dedicated Cell (Holds one icon and defines its boundaries) */
+.story-cell {
   position: relative;
-  display: block;
-  /* Uses custom values if provided in JS, otherwise uses the defaults after the comma */
-  width: var(--size, 120px);
-  height: var(--height, var(--size, 120px));
+  width: 100%;
+  height: 100%;
+  /* TIP: Uncomment the line below while designing to see your grid cells */
+  /* outline: 1px dashed #ccc; */
+}
+
+/* Automatic placement inside each cell (max offset = cell-size - icon-size = 60px) */
+.story-cell:nth-child(5n+1) { --x: 5px;  --y: 10px; }
+.story-cell:nth-child(5n+2) { --x: 50px; --y: 5px;  }
+.story-cell:nth-child(5n+3) { --x: 20px; --y: 55px; }
+.story-cell:nth-child(5n+4) { --x: 55px; --y: 40px; }
+.story-cell:nth-child(5n)   { --x: 10px; --y: 35px; }
+
+/* 3. The Icon Frame (Always upright, always square, always equal size) */
+.story-item {
+  position: absolute;
+  left: var(--x, 30px);
+  top: var(--y, 30px);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  aspect-ratio: 1 / 1;
+
+  /* Customisable styles (defaults used if not set in JS) */
   border: var(--border, none);
   border-radius: var(--radius, 8px);
   background: var(--bg, transparent);
+
   overflow: hidden;
-  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--rotate, 0deg));
-  transition: transform 0.2s ease;
+  display: block;
 }
 
-/* Automatic subtle "dropped" scatter for scalability */
-.story-item:nth-child(3n+1) { --rotate: -5deg; --x: -10px; --y: 8px; }
-.story-item:nth-child(3n+2) { --rotate: 6deg;  --x: 14px;  --y: -12px; }
-.story-item:nth-child(3n)   { --rotate: -2deg; --x: 4px;   --y: 16px; }
-
-/* The Image fills the entire container with zero gaps */
+/* 4. The Image (Fills the square frame without ever stretching or squishing) */
 .story-item img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Use "contain" instead if you never want edges cropped */
+  object-fit: cover; /* Change to "contain" if you never want image edges cropped */
   display: block;
-  transition: transform 0.2s ease;
-}
-
-/* Hover zoom happens inside the frame without resetting rotation/position */
-.story-item:hover {
-  z-index: 2;
+  transition: transform 0.15s ease;
 }
 
 .story-item:hover img {
-  transform: scale(1.08);
+  transform: scale(1.1);
 }
-
