@@ -4,8 +4,6 @@ const stories = [
     link: "datastory/electrolysis.html",
     label: "Electrolysis",
     // Optional personalisation for this specific icon:
-    border: "10px solid red",
-    radius: "8px",
     x: "10px", // Horizontal position inside its 160px cell (0px to 60px)
     y: "45px"  // Vertical position inside its 160px cell (0px to 60px)
   },
