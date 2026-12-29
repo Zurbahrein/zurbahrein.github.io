@@ -93,7 +93,7 @@ body {
 
   /* Customisable styles (defaults used if not set in JS) */
   border: var(--border, none);
-  border-radius: var(--radius, 8px);
+  border-radius: var(--radius, 0px);
   background: var(--bg, transparent);
 
   overflow: hidden;
