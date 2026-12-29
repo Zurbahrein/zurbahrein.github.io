@@ -1,7 +1,7 @@
 const stories = [
   {
     icon: "icons/electrolysetiny.png",
-    link: "stories/story1.html",
+    link: "datastories/electrolysis.html",
     label: "Electrolysis",
     // Optional personalisation for this specific icon:
     border: "2px solid red",
