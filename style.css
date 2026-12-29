@@ -72,6 +72,12 @@ body {
   transition: transform 0.15s;
 }
 
+.grid a:first-child img {
+  border: 2px solid red;
+  width: 100px;
+  height: 100px;
+}
+
 .grid a:hover img {
   transform: scale(1.1);
 }
