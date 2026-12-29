@@ -46,43 +46,56 @@ body {
   background: #ddd;
 }
 
-
-/* Smooth, flexible layout — icons fill their space */
+/* Invisible Grid Structure */
 #grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 40px;
-  justify-content: flex-start; /* keeps items left-aligned */
+  display: grid;
+  /* Automatically fits as many ~180px columns as the screen allows */
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 30px;
+  padding: 60px;
+  place-items: center;
 }
 
-.grid a {
-  display: inline-block;
-  background: #fff;
-  width: 120px;
-  height: 120px;
-  overflow: hidden;
-  border-radius: 8px; /* keeps corners rounded if you like */
-}
-
-.grid a img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.15s;
-}
-
-.grid a:first-child img {
-  border: 2px solid red;
-  width: 100px;
-  height: 100px;
-}
-
-.grid a:hover img {
-  transform: scale(1.1);
-}
-
-/* Utility */
-.hidden {
+/* Ensures #grid stays hidden until Enter is clicked */
+#grid.hidden {
   display: none;
 }
+
+/* Individual Story Container (the <a> tag) */
+.story-item {
+  position: relative;
+  display: block;
+  /* Uses custom values if provided in JS, otherwise uses the defaults after the comma */
+  width: var(--size, 120px);
+  height: var(--height, var(--size, 120px));
+  border: var(--border, none);
+  border-radius: var(--radius, 8px);
+  background: var(--bg, transparent);
+  overflow: hidden;
+  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--rotate, 0deg));
+  transition: transform 0.2s ease;
+}
+
+/* Automatic subtle "dropped" scatter for scalability */
+.story-item:nth-child(3n+1) { --rotate: -5deg; --x: -10px; --y: 8px; }
+.story-item:nth-child(3n+2) { --rotate: 6deg;  --x: 14px;  --y: -12px; }
+.story-item:nth-child(3n)   { --rotate: -2deg; --x: 4px;   --y: 16px; }
+
+/* The Image fills the entire container with zero gaps */
+.story-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Use "contain" instead if you never want edges cropped */
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+/* Hover zoom happens inside the frame without resetting rotation/position */
+.story-item:hover {
+  z-index: 2;
+}
+
+.story-item:hover img {
+  transform: scale(1.08);
+}
+
